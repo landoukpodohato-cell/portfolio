@@ -53,7 +53,6 @@ img {
   padding: 0 24px;
 }
 
-/* Évite que le header sticky masque les titres lors du scroll vers une ancre */
 section[id] {
   scroll-margin-top: 90px;
 }
@@ -208,12 +207,12 @@ section[id] {
   cursor: pointer;
 }
 
-/* ================= HERO ================= */
+/* ================= HERO (Accueil) ================= */
 .hero {
   padding: 68px 0 80px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #f7fbfd 0%, #eef8f8 100%);
+  background: linear-gradient(180deg, #f7fbfd 0%, #e3f2f1 100%);
 }
 
 .hero-grid {
@@ -612,7 +611,7 @@ section[id] {
 /* ================= PROJETS ================= */
 .projects-section {
   padding: 64px 0 72px;
-  background: var(--bg);
+  background: #e9f5f4;
 }
 
 .section-header {
@@ -1051,8 +1050,8 @@ section[id] {
 
 /* ================= CONTACT ================= */
 .contact-section {
-  background: linear-gradient(180deg, #ffffff 0%, #f1faf9 100%);
-  border-top: 1px solid var(--border);
+  background: var(--white);
+  border-top: 4px solid var(--teal);
   padding: 64px 0;
 }
 
@@ -1083,7 +1082,7 @@ section[id] {
 }
 
 .contact-card {
-  background: var(--white);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px 18px;
