@@ -45,7 +45,9 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.project-card, .about-grid, .contact-card').forEach(el => {
+document.querySelectorAll(
+  '.project-card, .about-card, .about-point, .skill-card, .contact-card'
+).forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(18px)';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';

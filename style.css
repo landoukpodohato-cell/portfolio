@@ -25,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -50,6 +51,11 @@ img {
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+/* Évite que le header sticky masque les titres lors du scroll vers une ancre */
+section[id] {
+  scroll-margin-top: 90px;
 }
 
 /* ================= BOUTONS & LABELS ================= */
@@ -464,43 +470,102 @@ img {
 }
 
 /* ================= À PROPOS ================= */
-.about-strip {
+.about-section {
+  padding: 72px 0;
   background: var(--white);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding: 44px 0;
+}
+
+.about-header {
+  margin-bottom: 34px;
+  max-width: 660px;
+}
+
+.about-header h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.2;
+  color: var(--navy);
+  font-weight: 800;
 }
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr 1.2fr;
-  gap: 36px;
-  align-items: center;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 40px;
+  align-items: start;
 }
 
-.about-intro h2 {
-  font-size: 1.35rem;
-  line-height: 1.25;
-  color: var(--navy);
-  font-weight: 800;
+.about-lead {
+  font-size: 1rem;
+  color: var(--navy-soft);
+  font-weight: 500;
+  margin-bottom: 14px;
+  max-width: 560px;
 }
 
 .about-text p {
   color: var(--muted);
   font-size: 0.93rem;
+  margin-bottom: 14px;
+  max-width: 560px;
+}
+
+.about-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.about-point {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.ap-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.about-point strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--navy);
+}
+
+.about-point small {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.3;
+  display: block;
+}
+
+.about-card {
+  background: linear-gradient(160deg, #ffffff 0%, #f3fbfa 100%);
+  border: 1px solid #d9eeee;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
 }
 
 .about-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  border-left: 1px solid var(--border);
-  padding-left: 28px;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
 }
 
 .stat-item strong {
   display: block;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--navy);
   margin-bottom: 4px;
@@ -511,10 +576,37 @@ img {
 }
 
 .stat-item span {
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   color: var(--muted);
   line-height: 1.3;
   display: block;
+}
+
+.about-meta {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-meta li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.about-meta span {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.about-meta strong {
+  font-size: 0.85rem;
+  color: var(--navy);
+  font-weight: 600;
 }
 
 /* ================= PROJETS ================= */
@@ -849,11 +941,119 @@ img {
   text-decoration: underline;
 }
 
+/* ================= COMPÉTENCES (section navy) ================= */
+.skills-section {
+  padding: 76px 0;
+  background: var(--navy);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-section::before {
+  content: '';
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, transparent 70%);
+  top: -160px;
+  right: -120px;
+  pointer-events: none;
+}
+
+.skills-section .section-label {
+  color: var(--teal-bright);
+}
+
+.skills-section .section-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 34px;
+}
+
+.skills-section h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 800;
+  color: #fff;
+}
+
+.skills-lead {
+  color: #a9c2d0;
+  font-size: 0.9rem;
+  max-width: 300px;
+  text-align: right;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(20, 184, 166, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.skill-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(20, 184, 166, 0.15);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.skill-card h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.skill-card p {
+  font-size: 0.85rem;
+  color: #a9c2d0;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skill-tags span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+  color: #7fe0d6;
+}
+
 /* ================= CONTACT ================= */
 .contact-section {
-  background: var(--white);
+  background: linear-gradient(180deg, #ffffff 0%, #f1faf9 100%);
   border-top: 1px solid var(--border);
-  padding: 56px 0;
+  padding: 64px 0;
 }
 
 .contact-grid {
@@ -883,7 +1083,7 @@ img {
 }
 
 .contact-card {
-  background: var(--bg);
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px 18px;
@@ -1000,18 +1200,30 @@ img {
 
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 28px;
   }
 
-  .about-stats {
-    border-left: none;
-    border-top: 1px solid var(--border);
-    padding-left: 0;
-    padding-top: 20px;
+  .about-points {
+    grid-template-columns: 1fr;
   }
 
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .skills-lead {
+    text-align: left;
+    max-width: none;
   }
 
   .contact-grid {
@@ -1058,5 +1270,10 @@ img {
 
   .floating-card small {
     display: none;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
