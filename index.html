@@ -205,7 +205,7 @@
                 <span>Master 2 Informatique appliquée à l’économie</span>
               </div>
               <div class="stat-item">
-                <strong>2+</strong>
+                <strong>3+</strong>
                 <span>Projets réalisés</span>
               </div>
               <div class="stat-item">
@@ -360,6 +360,76 @@
             </div>
           </article>
 
+          <!-- PROJET 3 : SIGNATURE ÉLECTRONIQUE (carte large) -->
+          <article class="project-card project-card--wide">
+            <div class="project-preview preview-signature">
+              <div class="sig-window">
+
+                <div class="sig-header">
+                  <span class="sig-logo">🏦</span>
+                  <strong>Banque Démo Lomé</strong>
+                  <span class="sig-badge">Signature électronique</span>
+                </div>
+
+                <div class="sig-body">
+
+                  <!-- Panneau gauche : saisie du PIN -->
+                  <div class="sig-panel">
+                    <small class="sig-label">Code PIN de démo</small>
+
+                    <div class="sig-pin">
+                      <span class="sig-dots">••••</span>
+                      <span class="sig-eye" aria-hidden="true">
+                        <!-- Icône œil barré (PIN masqué) -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                          <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <div class="sig-meta">
+                      <span>Montant</span><strong>3 000 000 FCFA</strong>
+                    </div>
+                    <div class="sig-meta">
+                      <span>Durée</span><strong>24 mois</strong>
+                    </div>
+                    <div class="sig-meta">
+                      <span>Taux annuel</span><strong>12 %</strong>
+                    </div>
+                  </div>
+
+                  <!-- Panneau droit : preuve de signature -->
+                  <div class="sig-panel sig-panel-result">
+                    <small class="sig-label">Preuve de signature</small>
+                    <code class="sig-hash">SHA-256 · a3f9…7c21</code>
+                    <code class="sig-hash">ECDSA P-256 · MIGk…</code>
+                    <span class="sig-status sig-ok">✓ Signature valide</span>
+                    <span class="sig-status sig-ko">✗ Fraude détectée</span>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="tags">
+                <span class="tag">Sécurité</span>
+                <span class="tag">Finance</span>
+                <span class="tag tag-soft">JavaScript • Web Crypto API</span>
+              </div>
+              <h3>Signature électronique de contrat de crédit</h3>
+              <p>
+                Application bancaire de démonstration : création d’un contrat de crédit
+                (tableau d’amortissement), signature numérique <strong>ECDSA P-256</strong>
+                et empreinte <strong>SHA-256</strong> via la Web Crypto API, vérification
+                d’intégrité, détection de fraude et journal d’audit horodaté.
+              </p>
+              <!-- Remplace href par ton lien GitHub ou Vercel -->
+              <a href="#" class="project-link">Voir le projet →</a>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -388,7 +458,7 @@
             <h3>Développement Web</h3>
             <p>Conception d’interfaces et de back-ends pour sites vitrines, e-commerce et applications métiers.</p>
             <div class="skill-tags">
-              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Git</span>
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Git</span><span>Web Crypto API</span>
             </div>
           </article>
 
